@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+
+{% block title %}Order #{{ order.id }} &mdash; CodeAlpha Shop{% endblock %}
+
+{% block content %}
+<a href="{% url 'orders:order_history' %}" class="small text-muted d-inline-block mb-3">&larr; Back to my orders</a>
+<h1 class="section-title">Order #{{ order.id }}</h1>
+
+<div class="row g-4">
+    <div class="col-md-7">
+        <div class="surface-card p-4">
+            <h2 class="h6 mb-3">Items</h2>
+            <table class="table table-cart mb-0">
+                <tbody>
+                    {% for item in order.items.all %}
+                    <tr>
+                        <td>{{ item.product.name }}</td>
+                        <td>{{ item.quantity }} &times; ${{ item.price }}</td>
+                        <td class="text-end">${{ item.get_cost }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+            <hr>
+            <div class="d-flex justify-content-between fw-bold">
+                <span>Total</span>
+                <span>${{ order.get_total_cost }}</span>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-5">
+        <div class="surface-card p-4">
+            <h2 class="h6 mb-3">Shipping to</h2>
+            <p class="mb-1">{{ order.first_name }} {{ order.last_name }}</p>
+            <p class="mb-1 text-muted">{{ order.address }}</p>
+            <p class="mb-1 text-muted">{{ order.city }}, {{ order.postal_code }}</p>
+            <p class="text-muted">{{ order.email }}</p>
+            <hr>
+            <p class="small text-muted mb-0">Placed {{ order.created|date:"M d, Y \a\t g:i A" }}</p>
+            <p class="small mb-0">
+                {% if order.paid %}<span class="badge badge-stock-ok">Paid</span>{% else %}<span class="badge badge-stock-low">Pending</span>{% endif %}
+            </p>
+        </div>
+    </div>
+</div>
+{% endblock %}

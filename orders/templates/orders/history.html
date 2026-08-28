@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+
+{% block title %}My Orders &mdash; CodeAlpha Shop{% endblock %}
+
+{% block content %}
+<h1 class="section-title">My orders</h1>
+
+{% if orders %}
+<div class="surface-card">
+    <table class="table table-cart mb-0">
+        <thead>
+            <tr>
+                <th>Order</th>
+                <th>Date</th>
+                <th>Items</th>
+                <th class="text-end">Total</th>
+                <th class="text-end">Status</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for order in orders %}
+            <tr>
+                <td><a href="{% url 'orders:order_detail' order.id %}" class="fw-semibold text-decoration-none text-dark">#{{ order.id }}</a></td>
+                <td>{{ order.created|date:"M d, Y" }}</td>
+                <td>{{ order.items.count }} item{{ order.items.count|pluralize }}</td>
+                <td class="text-end">${{ order.get_total_cost }}</td>
+                <td class="text-end">
+                    {% if order.paid %}
+                        <span class="badge badge-stock-ok">Paid</span>
+                    {% else %}
+                        <span class="badge badge-stock-low">Pending</span>
+                    {% endif %}
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% else %}
+<div class="empty-state">
+    <div class="emoji">📦</div>
+    <h3 class="h5">No orders yet</h3>
+    <p class="mb-4">Your past orders will show up here once you check out.</p>
+    <a href="{% url 'shop:product_list' %}" class="btn btn-accent">Browse products</a>
+</div>
+{% endif %}
+{% endblock %}

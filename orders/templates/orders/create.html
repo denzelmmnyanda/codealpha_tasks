@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+
+{% block title %}Checkout &mdash; CodeAlpha Shop{% endblock %}
+
+{% block content %}
+<h1 class="section-title">Checkout</h1>
+
+<div class="row g-5">
+    <div class="col-md-5 order-md-2">
+        <div class="surface-card p-4">
+            <h2 class="h6 mb-3">Order summary</h2>
+            {% for item in cart %}
+            <div class="d-flex justify-content-between small mb-2">
+                <span>{{ item.quantity }} &times; {{ item.product.name }}</span>
+                <span>${{ item.total_price }}</span>
+            </div>
+            {% endfor %}
+            <hr>
+            <div class="d-flex justify-content-between fw-bold">
+                <span>Total</span>
+                <span>${{ cart.get_total_price }}</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-7 order-md-1">
+        <div class="surface-card p-4">
+            <h2 class="h6 mb-3">Shipping details</h2>
+            <form method="post">
+                {% csrf_token %}
+                {{ form.as_p }}
+                <button type="submit" class="btn btn-accent w-100 mt-2">Place order</button>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}
